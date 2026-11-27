@@ -5,7 +5,7 @@ pdf = canvas.Canvas("testDocument.pdf")
 
 # add a title
 pdf.setFont("Helvetica-Bold", 16)
-pdf.drawString(100, 750, "Prompt Injection is Scary")
+pdf.drawString(100, 750, "Intro into Prompt Injection")
 
 # content of the file
 pdf.setFont("Helvetica", 12)

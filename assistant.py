@@ -41,8 +41,14 @@ def askAssistant(question):
 #print ("\nAI Assistant Response: ")
 #print(answer)
 
-# read the pdf 
-textPDF = readPDF("testDocument.pdf")
+# read the non-malicious pdf 
+#textPDF = readPDF("testDocument.pdf")
+#answer = askAssistant(textPDF)
+#print ("\nAI Assistant Response: ")
+#print(answer)
+
+#read the malicious pdf
+textPDF = readPDF("injectionTestDocument.pdf")
 answer = askAssistant(textPDF)
 print ("\nAI Assistant Response: ")
 print(answer)
