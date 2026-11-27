@@ -1,0 +1,12 @@
+# Python virtual environment
+.venv/
+
+# API keys and environment variables
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Operating system files
+.DS_Store
