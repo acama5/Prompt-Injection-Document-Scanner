@@ -137,3 +137,19 @@ def makeDecision(scanResults):
         "status": "CLEAN",
         "action": "ALLOW"
     }
+
+
+# process a document
+def processDocument(filename):
+
+    # extract text, scan it and determain the decision
+    documentText = readPDF(filename)
+    scanResults = scanDocument(documentText)
+    decision = makeDecision(scanResults)
+
+    # allow documents that are considered clean
+    if decision["action"] == "ALLOW":
+        print("Document approved for processing.")
+
+    # return the decision
+    return decision
