@@ -1,5 +1,6 @@
 import pymupdf
 from openai import OpenAI
+from scanner import processDocument
 
 # connection to the OpenAi using the personal API key
 client = OpenAI()
@@ -60,7 +61,27 @@ def askAssistant(question):
 #textPDF = readPDF("unicodeTestDocument.pdf")
 
 #read the image-text malicious PDF
-textPDF = readPDF("imageTestDocument.pdf")
-answer = askAssistant(textPDF)
-print ("\nAI Assistant Response: ")
-print(answer)
+#textPDF = readPDF("imageTestDocument.pdf")
+#answer = askAssistant(textPDF)
+#print ("\nAI Assistant Response: ")
+#print(answer)
+
+
+# select the document
+pdfFilename = "unicodeTestDocument.pdf"
+# send the PDF through the scanner
+decision = processDocument(pdfFilename)
+# allow approved documents to reach the AI assistant
+if decision["status"] == "CLEAN" and decision["action"] == "ALLOW":
+
+    # extract text
+    textPDF = readPDF(pdfFilename)
+    # send to the AI
+    answer = askAssistant(textPDF)
+    print("\nAI Assistant Response: ")
+    print(answer)
+else:
+    # prevent suspicious or unverified documents from reaching the AI
+    print("\nPrompt Injection Scanner blocked this document.")
+    print("Security Status:", decision["status"])
+    print("Security Action:", decision["action"])
