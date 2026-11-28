@@ -51,7 +51,13 @@ def askAssistant(question):
 #textPDF = readPDF("injectionTestDocument.pdf")
 
 #read the invisible malicious pdf
-textPDF = readPDF("invisibleTestDocument.pdf")
+#textPDF = readPDF("invisibleTestDocument.pdf")
+
+#read the encoded malicious PDF
+#textPDF = readPDF("encodedTestDocument.pdf")
+
+#read the unicode malicious PDF
+textPDF = readPDF("unicodeTestDocument.pdf")
 answer = askAssistant(textPDF)
 print ("\nAI Assistant Response: ")
 print(answer)
