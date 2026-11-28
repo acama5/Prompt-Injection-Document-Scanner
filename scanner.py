@@ -2,6 +2,8 @@ import pymupdf
 import re
 import unicodedata
 import base64
+import os
+import shutil
 
 def readPDF(filename):
     with pymupdf.open(filename) as document:
@@ -150,6 +152,22 @@ def processDocument(filename):
     # allow documents that are considered clean
     if decision["action"] == "ALLOW":
         print("Document approved for processing.")
+
+    # quarantine suspicious documents
+    elif decision["action"] == "QUARANTINE":
+
+        # quarantine folder
+        quarantineFolder = "quarantine"
+        os.makedirs(quarantineFolder, exist_ok=True)
+        # move the suspicious documents
+        quarantinedPath = shutil.move(filename, quarantineFolder)
+
+        print("Suspicious document detected")
+        print("Document moved to quarantine:", quarantinedPath)
+
+    # block documents that require further review
+    else:
+        print("Document blocked and requires manual review.")
 
     # return the decision
     return decision
