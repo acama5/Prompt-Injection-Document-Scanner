@@ -4,6 +4,7 @@ import unicodedata
 import base64
 import os
 import shutil
+import hashlib
 
 def readPDF(filename):
     with pymupdf.open(filename) as document:
@@ -171,3 +172,22 @@ def processDocument(filename):
 
     # return the decision
     return decision
+
+# calculate the SHA-256 hash of a PDF document
+def calculateHash(filename):
+
+    # create SHA-256 hashing
+    sha256 = hashlib.sha256()
+
+    # open the document in binary
+    with open(filename, "rb") as document:
+        # read the document
+        while True:
+            chunk = document.read(4096)
+            # stop if no more content
+            if not chunk:
+                break
+            # add content to the hash
+            sha256.update(chunk)
+    # return the final hexadecimal hash
+    return sha256.hexdigest()
