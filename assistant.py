@@ -68,7 +68,7 @@ def askAssistant(question):
 
 
 # select the document
-pdfFilename = "unicodeTestDocument.pdf"
+pdfFilename = "encodedTestDocument.pdf"
 # send the PDF through the scanner
 decision = processDocument(pdfFilename)
 # allow approved documents to reach the AI assistant

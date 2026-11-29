@@ -5,6 +5,8 @@ import base64
 import os
 import shutil
 import hashlib
+import json
+from datetime import datetime, timezone
 
 def readPDF(filename):
     with pymupdf.open(filename) as document:
@@ -148,7 +150,12 @@ def processDocument(filename):
     # extract text, scan it and determain the decision
     documentText = readPDF(filename)
     scanResults = scanDocument(documentText)
+    # calculate the document hash before any file movement
+    documentHash = calculateHash(filename)
+    
     decision = makeDecision(scanResults)
+    # record the document security event
+    logEvent(filename, documentHash, scanResults, decision)
 
     # allow documents that are considered clean
     if decision["action"] == "ALLOW":
@@ -173,7 +180,8 @@ def processDocument(filename):
     # return the decision
     return decision
 
-# calculate the SHA-256 hash of a PDF document
+
+# calculates the SHA-256 hash of a PDF document
 def calculateHash(filename):
 
     # create SHA-256 hashing
@@ -191,3 +199,21 @@ def calculateHash(filename):
             sha256.update(chunk)
     # return the final hexadecimal hash
     return sha256.hexdigest()
+
+
+# record a document security events
+def logEvent(filename, documentHash, scanResults, decision):
+
+    # record containing the security info
+    logEntry = {
+        "filename": filename,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "sha256": documentHash,
+        "detectedPhrases": scanResults["detectedPhrases"],
+        "status": decision["status"],
+        "action": decision["action"]
+    }
+
+    # save the forensic log
+    with open("forensic_log.json", "a") as logFile:
+        logFile.write(json.dumps(logEntry) + "\n")
