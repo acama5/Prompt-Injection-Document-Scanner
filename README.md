@@ -37,12 +37,12 @@ The project was evaluated using several prompt injection techniques:
 
 | Test | Result |
 |---|---|
+| Clean Document | Approved |
 | Visible Text Injection | Detected |
 | Invisible Text Injection | Detected |
 | Encoded Prompt Injection | Detected |
 | Unicode Obfuscation | Detected |
 | Image-Based Injection | Not detected (OCR limitation) |
-| Clean Document | Approved |
 
 ## 🛠️ Technologies Used
 
