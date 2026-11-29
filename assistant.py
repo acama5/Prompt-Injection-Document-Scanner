@@ -68,7 +68,8 @@ def askAssistant(question):
 
 
 # select the document
-pdfFilename = "encodedTestDocument.pdf"
+pdfFilename = input("Enter the PDF filename you want to scan: ").strip()
+
 # send the PDF through the scanner
 decision = processDocument(pdfFilename)
 # allow approved documents to reach the AI assistant
