@@ -1,6 +1,6 @@
 # Prompt Injection Document Scanner 
 ### Detecting Hidden Prompt Injections in Documents Before AI Ingestion
-
+(Angela's Solo Group)
 This prototype is a Python-based PDF security scanner designed to detect suspicious prompt injection instructions before a document is processed by an AI assistant.
 
 The project explores whether documents can be scanned for hidden or manipulated instructions, allowing suspicious files to be blocked while normal documents can still be processed.
